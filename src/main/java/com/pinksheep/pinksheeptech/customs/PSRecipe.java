@@ -12,6 +12,7 @@ import org.bukkit.inventory.ItemStack;
  * <p>与 RSC 语义对齐：</p>
  * <ul>
  *   <li>耗时单位为配置里的 {@code seconds}，实际粘液刻 = seconds * 2</li>
+ *   <li>配方级 {@code noConsume: true} 时全部输入不消耗（RSC 的 noConsumeAll 语义）</li>
  *   <li>每个输入条目可带 {@code noConsume: true}（合成后不消耗该材料）</li>
  *   <li>每个输出条目可带 {@code chance}（默认 100，百分比概率产出）</li>
  *   <li>{@code chooseOne: true} 时在命中的输出中随机取一个</li>
@@ -34,15 +35,23 @@ public final class PSRecipe {
     private final boolean chooseOne;
     private final boolean forDisplay;
     private final boolean hide;
+    /** 配方级不消耗（RSC {@code CustomMachineRecipe.noConsumeAll}）：true 时全部输入都不消耗。 */
+    private final boolean noConsumeAll;
 
     public PSRecipe(int seconds, List<Input> inputs, List<Output> outputs,
                     boolean chooseOne, boolean forDisplay, boolean hide) {
+        this(seconds, inputs, outputs, chooseOne, forDisplay, hide, false);
+    }
+
+    public PSRecipe(int seconds, List<Input> inputs, List<Output> outputs,
+                    boolean chooseOne, boolean forDisplay, boolean hide, boolean noConsumeAll) {
         this.ticks = Math.max(0, seconds) * 2;
         this.inputs = List.copyOf(inputs);
         this.outputs = List.copyOf(outputs);
         this.chooseOne = chooseOne;
         this.forDisplay = forDisplay;
         this.hide = hide;
+        this.noConsumeAll = noConsumeAll;
     }
 
     private PSRecipe(int ticks, List<Input> inputs, List<Output> outputs, boolean chooseOne) {
@@ -52,6 +61,7 @@ public final class PSRecipe {
         this.chooseOne = chooseOne;
         this.forDisplay = false;
         this.hide = false;
+        this.noConsumeAll = false;
     }
 
     /** 以“粘液刻”直接指定耗时的工厂（材料生成器的 tickRate 不做 ×2 换算）。 */
@@ -70,6 +80,9 @@ public final class PSRecipe {
     public boolean isForDisplay() { return forDisplay; }
 
     public boolean isHide() { return hide; }
+
+    /** 配方级不消耗：true 时匹配后全部输入都不消耗（RSC isNoConsumeAll 语义）。 */
+    public boolean isNoConsumeAll() { return noConsumeAll; }
 
     /** 无输入配方（材料生成器）判定。 */
     public boolean hasNoInputs() { return inputs.isEmpty(); }

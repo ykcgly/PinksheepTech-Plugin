@@ -12,7 +12,8 @@ import org.bukkit.configuration.ConfigurationSection;
  * 配方机器加载（recipe_machines.yml）。对应 RSC 的 {@code RecipeMachineReader}。
  *
  * <p>条目字段：speed / capacity / energyPerCraft / input[] / output[] / recipes{}。
- * 每条配方：seconds + input{}（amount、noConsume）+ output{}（chance），
+ * 每条配方：seconds + 配方级 noConsume（true 时全部输入不消耗，同 RSC noConsumeAll）
+ * + input{}（amount、物品级 noConsume）+ output{}（chance），
  * 以及 chooseOne / forDisplay / hide 开关。</p>
  *
  * <p><b>配方级版本</b>：每条配方可带 {@code version}（{@code '>= 1.21.2'}、{@code '< 1.21'}、
@@ -145,7 +146,8 @@ public final class RecipeMachinesLoader {
             out.add(new PSRecipe(seconds, inputs, outputs,
                     r.getBoolean("chooseOne", false),
                     r.getBoolean("forDisplay", false),
-                    r.getBoolean("hide", false)));
+                    r.getBoolean("hide", false),
+                    r.getBoolean("noConsume", false)));
         }
         return out;
     }

@@ -6,7 +6,7 @@ GGXX:
     lore:
     - '&7由老版sc升级为最新rsc，正式恢复更新，并且去除bate版本号!'
     - '&c动物工艺宣布正式停更！！（有一些关键玩法暂时实现不了= ( ）'
-    - '&7 新增 历史洪流之书子集添加3本书提供玩家观看！ （请使用最新版RSC已提供更加全面的支持）'
+    - '&7 新增 历史洪流之书子集添加3本书提供玩家观看！'
     - '&7 修复时空发电机发电逻辑问题 （反馈提供者：玩家Selena_Yue）'
     - '&7 修复生物屠宰机部分产物冲突问题 （反馈提供服务器：缘落之梦）'
     - '&7 本次更新修复测试方   在线服务器测试方：缘落之梦管理组  本地服务器部署测试方：pinksheepYTG'
@@ -117,6 +117,7 @@ FSQZ:
     - '{#90be80}神{#7d88aa}秘{#6951d5}科{#561bff}技'
     - '{#65acff}无{#65c8ff}尽{#64e3ff}科{#64ffff}技'
     - '{#ff6433}动{#ec8f6f}力{#d9bbaa}科{#c6e6e6}技'
+    - "{#65EDCE}海{#EDE766}曼{#ED8866}科{#9966ED}技"
     - '{#ffffff}&l===================='    
     material_type: skull_base64
     material: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmVkYmU5NTc3ZTM1NDgwYTEyOTZiZDFjMTk3YmYxYTM1NzU3ZDBiMzVmZTUzYTZkZWI5MGM0Zjc2MjZiZDQ3YyJ9fX0=
@@ -853,7 +854,6 @@ ZYGYXX:
     lore:
     - '&7此分类用于制作发癫类物品!'
     - '&5此附属依旧处于更新。。!'
-    - '&5护甲和部分蓄力的武器有bug 这是rsc保存物品的bug 推荐不要做！！{很重要}。。!'
     material_type: mc
     material: PAPER
     amount: 1

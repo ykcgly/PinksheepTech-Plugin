@@ -112,8 +112,6 @@ public final class ScriptBehaviors {
         e.cancel();
         Player player = e.getPlayer();
         ItemStack item = player.getInventory().getItemInMainHand();
-        if (item == null || item.getType() == Material.AIR) return;
-
         SlimefunItem sfItem = SlimefunItem.getByItem(item);
         if (sfItem == null || !"GE_DIAO".equals(sfItem.getId())) return;
 

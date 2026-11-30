@@ -13,7 +13,9 @@ import org.bukkit.inventory.ItemStack;
  * <ul>
  *   <li>{@code forDisplay}（boolean）：展示配方标记——本附属收集前已过滤，恒为 false</li>
  *   <li>{@code chances}（List&lt;Integer&gt;）：每个产出的概率（1-100），长度与输出数组一致</li>
- *   <li>{@code noConsume}（List&lt;Integer&gt;）：不消耗的输入下标（Iterable&lt;Number&gt; 兼容读取）</li>
+ *   <li>{@code noConsume}（List&lt;Integer&gt;）：不消耗的输入下标（Iterable&lt;Number&gt; 兼容读取；
+ *       配方级 noConsumeAll 时为全部下标）</li>
+ *   <li>{@code noConsumeAll}（boolean）：配方级全部输入不消耗（对齐 RSC 新版字段名）</li>
  *   <li>{@code chooseOneIfHas}（boolean）：命中产出中随机取一个</li>
  * </ul>
  *
@@ -25,17 +27,26 @@ public class PSCustomMachineRecipe extends MachineRecipe {
     public final boolean forDisplay;
     /** RSC 兼容字段：每个产出的概率（1-100），与输出数组一一对应。 */
     public final List<Integer> chances;
-    /** RSC 兼容字段：不消耗输入的下标集合（空列表表示全部消耗）。 */
+    /** RSC 兼容字段：不消耗输入的下标集合（空列表表示全部消耗；noConsumeAll 时为全部下标）。 */
     public final List<Integer> noConsume;
+    /** RSC 兼容字段（新版）：配方级全部输入不消耗。 */
+    public final boolean noConsumeAll;
     /** RSC 兼容字段：命中产出中随机取一个。 */
     public final boolean chooseOneIfHas;
 
     public PSCustomMachineRecipe(int ticks, ItemStack[] input, ItemStack[] output,
                                  List<Integer> chances, List<Integer> noConsume, boolean chooseOne) {
+        this(ticks, input, output, chances, noConsume, chooseOne, false);
+    }
+
+    public PSCustomMachineRecipe(int ticks, ItemStack[] input, ItemStack[] output,
+                                 List<Integer> chances, List<Integer> noConsume, boolean chooseOne,
+                                 boolean noConsumeAll) {
         super(Math.max(0, ticks), input, output);
         this.forDisplay = false;
         this.chances = List.copyOf(chances);
         this.noConsume = List.copyOf(noConsume);
+        this.noConsumeAll = noConsumeAll;
         this.chooseOneIfHas = chooseOne;
     }
 }

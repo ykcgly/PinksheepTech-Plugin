@@ -39,7 +39,7 @@ import org.bukkit.inventory.ItemStack;
  *   <li>任意输入/输出槽位布局（yml 的 input/output 槽位表）</li>
  *   <li>默认界面与 RSC 默认菜单同布局：上下边框 + 输入/输出槽底纹 + 22 号进度槽</li>
  *   <li>耗电按 {@code energyPerCraft} 每粘液刻扣除；电力不足时暂停（操作保留）</li>
- *   <li>配方匹配与槽位顺序无关、跨槽聚合数量；单个输入条目可 noConsume</li>
+ *   <li>配方匹配与槽位顺序无关、跨槽聚合数量；配方级 noConsume 全部输入不消耗、单个输入条目可 noConsume</li>
  *   <li>产出前检查输出槽容量，装不下不启动（或标记空间不足）</li>
  *   <li>产出概率 chance / chooseOne / forDisplay / hide 与 RSC 同语义</li>
  * </ul>
@@ -351,6 +351,9 @@ public class PSMachine extends SlimefunItem implements InventoryBlock, EnergyNet
             }
             if (left > 0) return false;
         }
+        // 配方级 noConsume（RSC noConsumeAll）：匹配只要求材料在槽，消耗恒为空——
+        // 对齐 RSC CustomMachineRecipe.matches 的 `if (isNoConsumeAll()) return true`
+        if (recipe.isNoConsumeAll()) return true;
         // 只记录真正需要消耗的槽位（noConsume 条目不参与消耗）
         for (PSRecipe.Input in : recipe.getInputs()) {
             if (in.noConsume()) continue;
@@ -529,12 +532,14 @@ public class PSMachine extends SlimefunItem implements InventoryBlock, EnergyNet
             List<PSRecipe.Input> inputs = recipe.getInputs();
             ItemStack[] in = new ItemStack[inputs.size()];
             List<Integer> noConsume = new ArrayList<>();
+            boolean noConsumeAll = recipe.isNoConsumeAll();
             for (int i = 0; i < inputs.size(); i++) {
                 PSRecipe.Input input = inputs.get(i);
                 ItemStack template = input.template().clone();
                 template.setAmount(Math.max(1, input.amount()));
                 in[i] = template;
-                if (input.noConsume()) noConsume.add(i);
+                // noConsumeAll 时填全部下标（与 RSC CustomMachineRecipe.noConsume 的 LogiTech 兼容列表一致）
+                if (noConsumeAll || input.noConsume()) noConsume.add(i);
             }
 
             List<PSRecipe.Output> outputs = recipe.getOutputs();
@@ -554,7 +559,8 @@ public class PSMachine extends SlimefunItem implements InventoryBlock, EnergyNet
                     mgCtor = null; // 反射失败：本机降级为堆叠配方机器通道
                 }
             }
-            list.add(new PSCustomMachineRecipe(recipe.getTicks(), in, out, chances, noConsume, recipe.isChooseOne()));
+            list.add(new PSCustomMachineRecipe(recipe.getTicks(), in, out, chances, noConsume,
+                    recipe.isChooseOne(), noConsumeAll));
         }
         return list;
     }
