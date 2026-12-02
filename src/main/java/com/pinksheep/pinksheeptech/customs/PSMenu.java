@@ -42,7 +42,7 @@ public class PSMenu {
         return title;
     }
 
-    /** 进度槽位；-1 表示菜单未标记（回退默认 22）。 */
+    /** 进度槽位；-1 表示菜单未标记（回退默认 1）。 */
     public int progressSlot() {
         return progressSlot;
     }

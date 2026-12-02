@@ -57,7 +57,7 @@ JYXKZSC:
     material_type: saveditem
     material: JYWQXKZ
     amount: 1
-  output: [1, 2, 3, 4, 5, 6, 7, 8]
+  output: [2, 3, 4, 5, 6, 7, 8]
 YCCKNJ:
   lateInit: true
   item_group: sjgy
@@ -117,7 +117,7 @@ YCCKNJ:
     material_type: slimefun
     material: YCYSCK
     amount: 1
-  output: [1, 2, 3, 4, 5, 6, 7, 8]
+  output: [2, 3, 4, 5, 6, 7, 8]
 YCDYYNJ:
   lateInit: true
   item_group: sjgy
@@ -177,7 +177,7 @@ YCDYYNJ:
     material_type: slimefun
     material: YCYSDYY
     amount: 1
-  output: [1, 2, 3, 4, 5, 6, 7, 8]
+  output: [2, 3, 4, 5, 6, 7, 8]
 YCMDSNJ:
   lateInit: true
   item_group: sjgy
@@ -237,7 +237,7 @@ YCMDSNJ:
     material_type: slimefun
     material: YCYSMDS
     amount: 1
-  output: [1, 2, 3, 4, 5, 6, 7, 8]
+  output: [2, 3, 4, 5, 6, 7, 8]
 COAL_ORESC:
   lateInit: true
   item_group: clscq
@@ -297,7 +297,7 @@ COAL_ORESC:
     material_type: mc
     material: COAL_ORE
     amount: 2
-  output: [1, 2, 3, 4, 5, 6, 7, 8]
+  output: [2, 3, 4, 5, 6, 7, 8]
 IRON_ORESC:
   lateInit: true
   item_group: clscq
@@ -357,7 +357,7 @@ IRON_ORESC:
     material_type: mc
     material: IRON_ORE
     amount: 2
-  output: [1, 2, 3, 4, 5, 6, 7, 8]
+  output: [2, 3, 4, 5, 6, 7, 8]
 COPPER_ORESC:
   lateInit: true
   item_group: clscq
@@ -417,7 +417,7 @@ COPPER_ORESC:
     material_type: mc
     material: COPPER_ORE
     amount: 2
-  output: [1, 2, 3, 4, 5, 6, 7, 8]
+  output: [2, 3, 4, 5, 6, 7, 8]
 REDSTONE_ORESC:
   lateInit: true
   item_group: clscq
@@ -477,7 +477,7 @@ REDSTONE_ORESC:
     material_type: mc
     material: REDSTONE_ORE
     amount: 2
-  output: [1, 2, 3, 4, 5, 6, 7, 8]
+  output: [2, 3, 4, 5, 6, 7, 8]
 GOLD_ORESC:
   lateInit: true
   item_group: clscq
@@ -537,7 +537,7 @@ GOLD_ORESC:
     material_type: mc
     material: GOLD_ORE
     amount: 2
-  output: [1, 2, 3, 4, 5, 6, 7, 8]
+  output: [2, 3, 4, 5, 6, 7, 8]
 EMERALD_ORESC:
   lateInit: true
   item_group: clscq
@@ -598,7 +598,7 @@ EMERALD_ORESC:
     material_type: mc
     material: EMERALD_ORE
     amount: 2
-  output: [1, 2, 3, 4, 5, 6, 7, 8]
+  output: [2, 3, 4, 5, 6, 7, 8]
 LAPIS_ORESC:
   lateInit: true
   item_group: clscq
@@ -658,7 +658,7 @@ LAPIS_ORESC:
     material_type: mc
     material: LAPIS_ORE
     amount: 2
-  output: [1, 2, 3, 4, 5, 6, 7, 8]
+  output: [2, 3, 4, 5, 6, 7, 8]
 DIAMOND_ORESC:
   lateInit: true
   item_group: clscq
@@ -718,7 +718,7 @@ DIAMOND_ORESC:
     material_type: mc
     material: DIAMOND_ORE
     amount: 2
-  output: [1, 2, 3, 4, 5, 6, 7, 8]
+  output: [2, 3, 4, 5, 6, 7, 8]
 NETHER_QUARTZ_ORESC:
   lateInit: true
   item_group: clscq
@@ -778,7 +778,7 @@ NETHER_QUARTZ_ORESC:
     material_type: mc
     material: NETHER_QUARTZ_ORE
     amount: 2
-  output: [1, 2, 3, 4, 5, 6, 7, 8]
+  output: [2, 3, 4, 5, 6, 7, 8]
 NETHER_GOLD_ORESC:
   lateInit: true
   item_group: clscq
@@ -838,7 +838,7 @@ NETHER_GOLD_ORESC:
     material_type: mc
     material: NETHER_GOLD_ORE
     amount: 2
-  output: [1, 2, 3, 4, 5, 6, 7, 8]
+  output: [2, 3, 4, 5, 6, 7, 8]
 ANCIENT_DEBRISSC:
   lateInit: true
   item_group: clscq
@@ -898,7 +898,7 @@ ANCIENT_DEBRISSC:
     material_type: mc
     material: ANCIENT_DEBRIS
     amount: 2
-  output: [1, 2, 3, 4, 5, 6, 7, 8]
+  output: [2, 3, 4, 5, 6, 7, 8]
 WJYT1:
   lateInit: true
   item_group: ythcx
@@ -960,7 +960,7 @@ WJYT1:
     material_type: slimefun
     material: INFINITE_INGOT
     amount: 2
-  output: [1, 2, 3, 4, 5, 6, 7, 8]
+  output: [2, 3, 4, 5, 6, 7, 8]
 WJYT2:
   lateInit: true
   item_group: ythcx
@@ -1022,7 +1022,7 @@ WJYT2:
     material_type: slimefun
     material: INFINITE_INGOT
     amount: 16
-  output: [1, 2, 3, 4, 5, 6, 7, 8]
+  output: [2, 3, 4, 5, 6, 7, 8]
 WJYT3:
   lateInit: true
   item_group: ythcx
@@ -1084,7 +1084,7 @@ WJYT3:
     material_type: slimefun
     material: INFINITE_INGOT
     amount: 32
-  output: [1, 2, 3, 4, 5, 6, 7, 8]
+  output: [2, 3, 4, 5, 6, 7, 8]
 
 
 
@@ -1153,7 +1153,7 @@ QHHJDYTH:
     material_type: slimefun
     material: REINFORCED_ALLOY_INGOT
     amount: 16
-  output: [1, 2, 3, 4, 5, 6, 7, 8]
+  output: [2, 3, 4, 5, 6, 7, 8]
 
 
 
@@ -1221,7 +1221,7 @@ YJKYT_1:
     material_type: mc
     material: MAGMA_BLOCK
     amount: 16
-  output: [1, 2, 3, 4, 5, 6, 7, 8]
+  output: [2, 3, 4, 5, 6, 7, 8]
 
 
 
@@ -1291,7 +1291,7 @@ YJKYT_2:
     material_type: mc
     material: MAGMA_BLOCK
     amount: 64
-  output: [1, 2, 3, 4, 5, 6, 7, 8]
+  output: [2, 3, 4, 5, 6, 7, 8]
 
 
 
@@ -1358,7 +1358,7 @@ NTYTH:
     material_type: mc
     material: DIRT
     amount: 32
-  output: [1, 2, 3, 4, 5, 6, 7, 8]
+  output: [2, 3, 4, 5, 6, 7, 8]
 
 
 SYYTH:
@@ -1423,7 +1423,7 @@ SYYTH:
     material_type: mc
     material: QUARTZ
     amount: 16
-  output: [1, 2, 3, 4, 5, 6, 7, 8]
+  output: [2, 3, 4, 5, 6, 7, 8]
 
 
 GUIYTH:
@@ -1487,7 +1487,7 @@ GUIYTH:
     material_type: slimefun
     material: SILICON
     amount: 16
-  output: [1, 2, 3, 4, 5, 6, 7, 8]
+  output: [2, 3, 4, 5, 6, 7, 8]
 
 
 
@@ -1555,7 +1555,7 @@ NONE_YITI:
     material_type: slimefun
     material: MOMOTECH_NONE
     amount: 6
-  output: [1, 2, 3, 4, 5, 6, 7, 8]
+  output: [2, 3, 4, 5, 6, 7, 8]
 
 
 
@@ -1726,7 +1726,7 @@ JICHU_BAOFAZUZHUANG:
     material_type: slimefun
     material: BASIC_CIRCUIT_BOARD
     amount: 8
-  output: [1, 2, 3, 4, 5, 6, 7, 8]
+  output: [2, 3, 4, 5, 6, 7, 8]
 
 
 
@@ -1961,7 +1961,7 @@ BUKEKONG_YITI:
     material_type: slimefun
     material: MOMOTECH_UNCONTROLLABLE_EMPTY_
     amount: 16
-  output: [1, 2, 3, 4, 5, 6, 7, 8]
+  output: [2, 3, 4, 5, 6, 7, 8]
 
 
 
@@ -2041,7 +2041,7 @@ END_LIZISHENG_CHENG:
       material_type: slimefun
       material: QUIRP_RIGHT
       amount: 4
-  output: [1,7,19,25]
+  output: [7,19,25]
 
 
 
@@ -2571,7 +2571,7 @@ STONE_ZHIZUO:
     material_type: mc
     material: COBBLESTONE
     amount: 64
-  output: [1, 2, 3, 4, 5, 6, 7, 8]
+  output: [2, 3, 4, 5, 6, 7, 8]
 
 
 

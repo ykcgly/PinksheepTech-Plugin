@@ -51,7 +51,7 @@ public class PSMachine extends SlimefunItem implements InventoryBlock, EnergyNet
         MachineProcessHolder<CraftingOperation>, RecipeDisplayItem {
 
     /** RSC 默认菜单布局常量。 */
-    public static final int DEFAULT_PROGRESS_SLOT = 22;
+    public static final int DEFAULT_PROGRESS_SLOT = 1;
     protected static final int[] DEFAULT_BORDER =
             {0, 1, 2, 3, 4, 5, 6, 7, 8, 13, 31, 36, 37, 38, 39, 40, 41, 42, 43, 44};
     protected static final int[] DEFAULT_BORDER_IN = {9, 10, 11, 12, 18, 21, 27, 28, 29, 30};
@@ -65,7 +65,7 @@ public class PSMachine extends SlimefunItem implements InventoryBlock, EnergyNet
     protected final List<PSRecipe> recipes;
     /** 同名自定义菜单（menus.yml）；无则使用默认布局。 */
     private final PSMenu menu;
-    /** 进度槽位：菜单标记优先，否则默认 22。 */
+    /** 进度槽位：菜单标记优先，否则默认 1。 */
     private final int progressSlot;
     /** 默认进度条物品（黑色玻璃板，与 RSC 默认一致）。 */
     private final ItemStack progressBar = new ItemStack(Material.BLACK_STAINED_GLASS_PANE);
@@ -174,6 +174,13 @@ public class PSMachine extends SlimefunItem implements InventoryBlock, EnergyNet
     protected void constructMenu(BlockMenuPreset preset) {
         if (menu != null) {
             menu.apply(preset);
+            // 进度槽兜底保护：菜单未标记 progressbar 时 progressSlot 回退默认 1 号槽，
+            // 该槽不在菜单装饰列表里——apply 不会放物品也不会注册点击处理器，运行中
+            // 写入的进度条可被玩家取走、空槽也能被塞入物品。与默认布局（buildDefaultMenu
+            // 对 1 号槽的处理）一致：放置进度条物品 + 禁止一切点击。对已装饰/已标记的
+            // 槽位本操作幂等（同一物品重复放置、点击处理器覆盖为相同语义）。
+            preset.addItem(progressSlot, menu.progressItemAt(progressSlot, progressBar));
+            preset.addMenuClickHandler(progressSlot, ChestMenuUtils.getEmptyClickHandler());
         } else {
             buildDefaultMenu(preset, progressBar);
         }
