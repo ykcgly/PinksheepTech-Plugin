@@ -28,3 +28,7 @@
 
 ## ⛏️构建
 
+```bash
+./gradlew build
+# 产物：build/libs/PinksheepTech-1.1.4-standalone.jar
+```

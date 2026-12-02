@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "com.pinksheep"
-version = "1.1.3-standalone"
+version = "1.1.4-standalone"
 
 java {
     // 编译期必须用 JDK 25：paper-api 26.3 的 class 是 major 69，JDK 21 的 javac 无法读取。
