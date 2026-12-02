@@ -21,7 +21,11 @@ import org.bukkit.inventory.ItemStack;
  *
  * <p>{@link #isVisible(Player)} 恒为 {@code false}：按钮组只作为嵌套组面板
  * （{@code PSNestedGroup}）上的入口图标出现，不直接出现在指南主菜单。</p>
+ *
+ * <p>类上的 JEG {@code DontShowInSearch} 注解：组内仅占位符物品（XXSXX/GM），
+ * 一并退出 JEG 搜索池。</p>
  */
+@com.balugaq.jeg.api.interfaces.DontShowInSearch
 public class PSButtonGroup extends ItemGroup {
 
     private final List<String> actions;

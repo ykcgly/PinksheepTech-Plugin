@@ -35,6 +35,9 @@ dependencies {
     compileOnly("org.yaml:snakeyaml:2.2")
     // Slimefun jar 的类签名引用了 JetBrains 注解；缺失时 javac 在特定推断场景会崩溃
     compileOnly("org.jetbrains:annotations:26.0.2")
+    // JEG（JustEnoughGuide）仅编译期引用 @DontShowInSearch 注解：纯展示分组（公告说明等）
+    // 借此退出 JEG 搜索池。运行时为软依赖——JEG 未装时注解缺失会被 JVM 静默忽略，不影响加载。
+    compileOnly(files("libs/JustEnoughGuide-2.2.5.jar"))
     // bStats 匿名统计（serviceId 35674）：必须 implementation 让类打进 jar，
     // shadowJar 阶段 relocate 到插件包下，避免与其他附属的 bStats 冲突
     implementation("org.bstats:bstats-bukkit:3.2.1")

@@ -3,6 +3,7 @@ package com.pinksheep.pinksheeptech.load;
 import com.pinksheep.pinksheeptech.PST;
 import com.pinksheep.pinksheeptech.customs.groups.PSNestedGroup;
 import com.pinksheep.pinksheeptech.customs.groups.PSButtonGroup;
+import com.pinksheep.pinksheeptech.customs.groups.PSDisplaySubGroup;
 import io.github.thebusybiscuit.slimefun4.api.items.ItemGroup;
 import io.github.thebusybiscuit.slimefun4.api.items.groups.SubItemGroup;
 import java.util.ArrayList;
@@ -10,6 +11,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import org.bukkit.NamespacedKey;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -36,6 +38,14 @@ import org.bukkit.inventory.ItemStack;
 public final class GroupLoader {
 
     private GroupLoader() {}
+
+    /**
+     * 纯展示分组名单：组内物品全部为文本展示（公告、名单、书页等），无实际玩法。
+     * 这些组用 {@link PSDisplaySubGroup} 创建——类上的 JEG {@code DontShowInSearch}
+     * 注解使其物品退出 JEG 搜索池（不再可搜到），但分组页面显示与点击查看不变。
+     */
+    private static final Set<String> DISPLAY_ONLY_GROUPS =
+            Set.of("gonggao", "neicegxz", "liulingce", "shishu");
 
     public static void load() {
         YamlConfiguration y = Yaml.loadResource("groups.yml");
@@ -112,7 +122,10 @@ public final class GroupLoader {
         // seasonal 组在原版 Slimefun 无对应实现，退化为挂在顶层组下的普通子组，
         // 其 month 字段仅作信息保留（不影响注册）。
         if (parent instanceof PSNestedGroup nested) {
-            SubItemGroup g = new SubItemGroup(nk, nested, stack);
+            // 纯展示组：物品退出 JEG 搜索（@DontShowInSearch），页面显示不受影响
+            SubItemGroup g = DISPLAY_ONLY_GROUPS.contains(id)
+                    ? new PSDisplaySubGroup(nk, nested, stack)
+                    : new SubItemGroup(nk, nested, stack);
             g.register(PST.plugin);
             PST.putGroup(id, g);
             nested.addSubEntry(id, g);
